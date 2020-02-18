@@ -19,7 +19,7 @@ The endpoints for your webservice are APL function names.  The functions take an
 
 #### RESTServer
 RESTful web services<sup>2</sup> use standard HTTP request methods (GET, POST, PUT, DELETE, et al) to specify actions upon the resource specified by the request's URI.  The endpoints a RESTServer webservice are APL functions you write to handle the HTTP methods you wish to support.  You implement only the methods that make sense for your service.  For instance, a read-only service might support only the GET method. It's up to you to decide what URI syntax to implement, how to parse it and how to act upon it.
-```apl
+```
 GET /customer                ⍝ return list of all customers
 GET /customer/123            ⍝ return customer 123's information
 GET /customer?id=123         ⍝ alternate form to return customer 123's information
