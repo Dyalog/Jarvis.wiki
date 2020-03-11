@@ -24,11 +24,12 @@ These are settings where you specify the name of a function you write and will b
 |--|--|--|
 |AppInitFn|||
 |AuthenticateFn||
+|[RESTMethods](#restmethodsdetails)<a id="restmethods"/>|specifies the HTTP methods your service will support|RESTServer only
 |SessionInitFn||
 |ValidateRequestFn||
 
 **Session Settings**\
-These are sett
+These are settings related to maintaining sessions/state in the server.
 |Setting|Description|Notes|
 |--|--|--|
 |SessionCleanupTime
@@ -37,6 +38,14 @@ These are sett
 |SessionStartEndpoint
 |SessionStopEndpoint
 |SessionTimeout
+
+**Request Settings**\
+These are settings related to the HTTP requests and responses that Jarvis manages.
+|Setting|Description|Notes|
+|--|--|--|
+|DefaultContentType|||
+|FlattenOutput|||
+|ParsePayload|||
 
 **Communication Settings**\
 |Setting|Description|Notes|
@@ -61,3 +70,16 @@ Debug is used primarily during development of your webservice.  In production, D
 * 1 - stop when an error occurs (turn trapping off).  This is used primarily for debugging the Jarvis framework.
 * 2 - stop when your application code is about to execute.  This is used to debug your application and whatever hooks you have implemented. When stopped, you may step through your code.
 * 4 - stop when a complete HTTP request is received.  This is used primarily for testing the Jarvis framework.
+
+[**RESTMethods**](#restmethods)<a id="restmethodsdetails"/> (RESTServer only)\
+RESTMethods specifies the HTTP methods that your service will support and the APL functions that will implement each method.
+
+RESTMethods is a character vector of comma-delimited HTTP method/APL function name pairs. If no APL function name is specified, it is assumed to be the same as the HTTP method.  Note that while HTTP methods are case insensitive (get GET Get GeT will each match the GET method), the APL function name is case sensitive.  For example:
+```APL
+      RESTMethods←'Get,Post/MyPostFunction'
+```
+Specifies that the service will support the HTTP GET and POST methods and the APL functions you will write will be named ```Get``` and ```MyPostFunction```.
+
+For more information see [Building REST Services](RESTServer).
+
+

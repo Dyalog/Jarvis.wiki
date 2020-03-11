@@ -28,9 +28,10 @@ __Session Configuration Settings__
 |`SessionIdHeader`|The name of the header that contains the session ID.  Default is 'Jarvis-SessionID'|
 |`SessionInitFn`|The name of your function, if any, that initializes a new session.  Default is ''|
 |`SessionPollingTime`|The frequency in minutes (default 1) that Jarvis will check for timed out sessions.|
-|`SessionStartEndpoint`|The name of the endpoint (default 'Login') that the client can request to initiate a session.|
-|`SessionStopEndpoint`|The name of the endpoint (default 'Logout') that the client can request to terminate its session|
+|`SessionStartEndpoint`|The name of the endpoint (default 'Login') that the client can request to initiate a session.  You do not need to write a function|
+|`SessionStopEndpoint`|The name of the endpoint (default 'Logout') that the client can request to terminate its session.|
 
+__A Simple Session Walkthrough__
 
 
 
